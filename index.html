@@ -1,1 +1,667 @@
-<h1>Hello World!</h1>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Artelia: ingeniería, consultoría y gestión de proyectos para transformar los territorios de forma sostenible.">
+  <title>Artelia — Diseñamos lo que viene</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172f2b;
+      --muted: #64716c;
+      --paper: #f5f4ef;
+      --white: #fffefa;
+      --green: #164b3d;
+      --green-dark: #10392f;
+      --lime: #d3ef75;
+      --orange: #e58455;
+      --line: rgba(23, 47, 43, .14);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+
+    .topline {
+      background: var(--green-dark);
+      color: #e4eee6;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .topline-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 34px;
+    }
+    .topline p { margin: 0; }
+    .topline a { color: var(--lime); }
+
+    .header {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 244, 239, .94);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--green);
+      font-size: 27px;
+      font-weight: 750;
+      letter-spacing: -.075em;
+    }
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: inline-grid;
+      place-items: center;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: -.06em;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); }
+    .nav-links a {
+      color: #344641;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: #be6038; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--green);
+      color: white !important;
+      border-radius: 2px;
+    }
+    .nav-cta span { color: var(--lime); font-size: 19px; line-height: 12px; }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 670px;
+      overflow: hidden;
+      background: #e8e9df;
+    }
+    .hero-art {
+      position: absolute;
+      inset: 0 0 0 37%;
+      overflow: hidden;
+      background: #d9e0d4;
+    }
+    .hero-art::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, #e8e9df 0%, rgba(232,233,223,.66) 13%, rgba(232,233,223,0) 48%),
+                  linear-gradient(0deg, rgba(21,51,43,.18), transparent 40%);
+    }
+    .hero-art svg { width: 100%; height: 100%; display: block; }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 670px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 72px 0 105px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #426257;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 26px; height: 1px; background: var(--orange); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 650px;
+      margin: 25px 0 23px;
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: clamp(58px, 7vw, 94px);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+    h1 em { color: #bd6944; font-weight: 400; }
+    .hero-copy {
+      max-width: 440px;
+      margin-bottom: 33px;
+      color: #465950;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 53px;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      padding: 0 21px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .04em;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .button span { color: var(--lime); font-size: 20px; }
+    .hero-note {
+      position: absolute;
+      z-index: 2;
+      right: max(32px, calc((100% - 1240px)/2));
+      bottom: 34px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #fffefa;
+      font-size: 11px;
+      letter-spacing: .07em;
+      text-shadow: 0 1px 5px rgba(0,0,0,.4);
+    }
+    .hero-note::before { width: 28px; height: 1px; background: var(--lime); content: ""; }
+    .hero-index {
+      position: absolute;
+      left: max(32px, calc((100% - 1240px)/2));
+      bottom: 32px;
+      color: #728078;
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 10%;
+      padding-block: 112px 119px;
+    }
+    .intro h2, .section-heading h2 {
+      max-width: 560px;
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(39px, 4.5vw, 59px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .intro-copy { padding-top: 39px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .intro-copy p { margin-bottom: 20px; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 5px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .text-link span { color: #c76b44; font-size: 20px; }
+
+    .services {
+      padding: 92px 0 105px;
+      background: var(--green);
+      color: white;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .section-heading .eyebrow { color: #d3e2d9; }
+    .section-heading h2 { max-width: 620px; color: #fffefa; }
+    .section-heading > p {
+      max-width: 285px;
+      margin-bottom: 5px;
+      color: #c0d0c8;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.25); }
+    .service-card {
+      min-height: 258px;
+      padding: 28px 25px 24px 0;
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .service-card:not(:first-child) { padding-left: 25px; }
+    .service-card:last-child { border-right: 0; }
+    .service-number { color: var(--lime); font-family: var(--serif); font-size: 17px; }
+    .service-card h3 {
+      margin: 53px 0 13px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -.03em;
+    }
+    .service-card p { margin: 0; color: #c2d0c9; font-size: 12px; line-height: 1.75; }
+
+    .approach {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 570px;
+      background: #e7e8df;
+    }
+    .approach-visual { position: relative; min-height: 470px; overflow: hidden; background: #b7c9b9; }
+    .approach-visual svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .approach-visual .visual-label {
+      position: absolute;
+      right: 28px;
+      bottom: 25px;
+      color: white;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0,0,0,.35);
+    }
+    .approach-content { display: flex; flex-direction: column; justify-content: center; padding: 80px clamp(36px, 8vw, 120px); }
+    .approach-content h2 {
+      max-width: 520px;
+      margin: 20px 0;
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.4vw, 60px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+    .approach-content p { max-width: 450px; color: #63716a; font-size: 14px; line-height: 1.85; }
+    .approach-content .text-link { margin-top: 17px; }
+
+    .sectors { padding: 105px 0 118px; }
+    .sector-head { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; margin-bottom: 47px; }
+    .sector-head h2 {
+      margin: 17px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.05;
+    }
+    .sector-head p { align-self: end; max-width: 445px; margin: 0 0 6px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .sector-list { border-top: 1px solid var(--line); }
+    .sector-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr 32px;
+      align-items: center;
+      gap: 24px;
+      min-height: 95px;
+      border-bottom: 1px solid var(--line);
+      transition: padding .25s, background .25s;
+    }
+    .sector-row:hover { padding-inline: 14px; background: rgba(255,255,255,.48); }
+    .sector-row .number { color: #c36c48; font-family: var(--serif); font-size: 17px; }
+    .sector-row h3 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.035em; }
+    .sector-row p { max-width: 380px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .sector-row .arrow { color: var(--green); font-size: 23px; }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+      background: #dce8d3;
+    }
+    .contact::after {
+      position: absolute;
+      top: -210px;
+      right: -80px;
+      width: 530px;
+      height: 530px;
+      border: 1px solid rgba(22,75,61,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 45px rgba(22,75,61,.035), 0 0 0 90px rgba(22,75,61,.035);
+      content: "";
+    }
+    .contact-inner { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 35px; }
+    .contact h2 {
+      max-width: 660px;
+      margin: 17px 0 0;
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: clamp(42px, 5.3vw, 72px);
+      font-weight: 400;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+    }
+    .contact .button { flex: 0 0 auto; margin-bottom: 4px; }
+
+    footer { padding: 54px 0 24px; background: #122f29; color: #e8eee8; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 45px; padding-bottom: 53px; }
+    .footer-brand .brand { color: white; }
+    .footer-brand p { max-width: 240px; margin: 17px 0 0; color: #b5c5bd; font-size: 12px; line-height: 1.7; }
+    .footer-col h3 { margin: 4px 0 18px; color: #b2c5bd; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .footer-col a { display: block; width: fit-content; margin: 10px 0; color: #f0f3ed; font-size: 12px; }
+    .footer-col a:hover { color: var(--lime); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.18); color: #9eb1a8; font-size: 10px; }
+    .footer-bottom a { color: #c3d2cb; }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 44px, 700px); }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 12px; }
+      .hero-art { left: 28%; opacity: .8; }
+      .hero-content { min-height: 610px; }
+      .intro { gap: 5%; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card:nth-child(2) { border-right: 0; }
+      .service-card:nth-child(3), .service-card:nth-child(4) { border-top: 1px solid rgba(255,255,255,.2); }
+      .service-card:nth-child(3) { padding-left: 0; }
+      .sector-row { grid-template-columns: 45px 1fr 1fr 25px; gap: 16px; }
+      .footer-top { gap: 25px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 40px); }
+      .topline-inner { min-height: 31px; font-size: 9px; }
+      .topline-inner p:last-child { display: none; }
+      .nav { min-height: 69px; }
+      .brand { font-size: 25px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 20px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+      .nav-links .nav-cta { justify-content: space-between; margin-top: 12px; padding: 14px 15px; }
+      .hero { min-height: 680px; }
+      .hero-art { inset: 0; opacity: .55; }
+      .hero-art::after { background: linear-gradient(90deg, rgba(232,233,223,.92), rgba(232,233,223,.3)), linear-gradient(0deg, rgba(21,51,43,.26), transparent 48%); }
+      .hero-content { min-height: 680px; padding: 66px 0 105px; }
+      h1 { max-width: 480px; font-size: clamp(56px, 15vw, 76px); }
+      .hero-copy { max-width: 360px; font-size: 14px; }
+      .hero-note { right: 20px; bottom: 25px; font-size: 9px; }
+      .hero-index { left: 20px; bottom: 25px; font-size: 9px; }
+      .intro { grid-template-columns: 1fr; gap: 15px; padding-block: 77px 82px; }
+      .intro h2, .section-heading h2 { font-size: 43px; }
+      .intro-copy { padding-top: 0; }
+      .services { padding: 73px 0 72px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 19px; margin-bottom: 33px; }
+      .section-heading > p { margin: 0; }
+      .service-card { min-height: 240px; padding: 22px 15px 20px 0; }
+      .service-card:not(:first-child) { padding-left: 15px; }
+      .service-card:nth-child(3) { padding-left: 0; }
+      .service-card h3 { margin-top: 42px; font-size: 22px; }
+      .approach { grid-template-columns: 1fr; }
+      .approach-visual { min-height: 320px; }
+      .approach-content { padding: 66px 24px 72px; }
+      .approach-content h2 { font-size: 44px; }
+      .sectors { padding: 78px 0 85px; }
+      .sector-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+      .sector-head h2 { font-size: 45px; }
+      .sector-row { grid-template-columns: 30px 1fr 24px; min-height: 87px; gap: 12px; }
+      .sector-row h3 { font-size: 21px; }
+      .sector-row p { display: none; }
+      .contact { padding: 66px 0; }
+      .contact-inner { align-items: flex-start; flex-direction: column; gap: 28px; }
+      .contact h2 { font-size: 49px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 30px 20px; padding-bottom: 35px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <p>Ingeniería · Consultoría · Gestión de proyectos</p>
+      <p>Diseñamos un futuro mejor <a href="#compromiso">→</a></p>
+    </div>
+  </div>
+
+  <header class="header">
+    <nav class="wrap nav" aria-label="Navegación principal">
+      <a class="brand" href="#" aria-label="Artelia, inicio"><span class="brand-mark" aria-hidden="true">a</span>artelia</a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="nav-links" id="main-menu">
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#servicios">Qué hacemos</a>
+        <a href="#sectores">Sectores</a>
+        <a href="#compromiso">Compromiso</a>
+        <a class="nav-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 1100 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b8cdbd"/><stop offset="1" stop-color="#e4d8c6"/></linearGradient>
+            <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#719087"/><stop offset=".48" stop-color="#adc0b3"/><stop offset="1" stop-color="#5a786e"/></linearGradient>
+            <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ebd5ad"/><stop offset="1" stop-color="#d1ad83"/></linearGradient>
+          </defs>
+          <rect width="1100" height="760" fill="url(#sky)"/>
+          <circle cx="795" cy="176" r="95" fill="#f3dfb9" opacity=".8"/>
+          <path d="M0 450 140 371l132 88 122-126 177 135 118-99 179 78 132-105 100 59v359H0Z" fill="#829a87" opacity=".46"/>
+          <path d="m0 578 152-98 104 47 120-75 134 77 145-61 126 80 136-86 183 94v204H0Z" fill="#577c69" opacity=".62"/>
+          <path d="M124 760V341l173-110 176 110v419Z" fill="url(#glass)"/>
+          <path d="M124 341 297 231l176 110" fill="none" stroke="#f4eee0" stroke-width="13"/>
+          <path d="M297 231v529M124 448h349M124 554h349M124 660h349M210 287v473M386 287v473" fill="none" stroke="#e9e9dc" stroke-width="7" opacity=".78"/>
+          <path d="M533 760V434l138-91 141 91v326Z" fill="#d0c8b3"/>
+          <path d="M533 434 671 343l141 91" fill="none" stroke="#f3eddf" stroke-width="11"/>
+          <path d="M533 525h279M533 619h279M603 388v372M741 388v372" fill="none" stroke="#738e7d" stroke-width="6" opacity=".8"/>
+          <path d="M865 760V492l109-73 126 73v268Z" fill="#7c9580"/>
+          <path d="M865 492 974 419l126 73M865 581h235M865 670h235M923 454v306M1030 454v306" fill="none" stroke="#e7e9db" stroke-width="6" opacity=".8"/>
+          <path d="M0 683c129-39 177-27 279 1 124 35 186 36 302-1 104-33 198-22 296 4 91 24 149 14 223-9v82H0Z" fill="#365f4d"/>
+          <path d="M36 760c38-114 57-147 104-175 31 43 47 104 48 175m-75-117 51-20m-73 58 86-27m-23-73 36-18M776 760c14-93 43-141 82-172 35 41 58 96 64 172m-111-107 69-22m-80 62 110-24m-59-72 41-21" fill="none" stroke="#355f4b" stroke-width="18" stroke-linecap="round"/>
+          <path d="M0 727h1100" stroke="#d4e5cf" stroke-width="3" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="wrap hero-content">
+        <span class="eyebrow">Pensar · diseñar · transformar</span>
+        <h1 id="hero-title">Diseñamos<br>lo que <em>viene.</em></h1>
+        <p class="hero-copy">Acompañamos a nuestros clientes para convertir grandes retos en proyectos que mejoran la vida de las personas y cuidan el entorno.</p>
+        <a class="button" href="#servicios">Descubre Artelia <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="hero-index">01 — 04</span>
+      <span class="hero-note">Ideas que construyen futuro</span>
+    </section>
+
+    <section class="wrap intro" id="nosotros">
+      <div>
+        <span class="eyebrow">Nuestra mirada</span>
+        <h2>El futuro se construye con buenas decisiones.</h2>
+      </div>
+      <div class="intro-copy">
+        <p>Somos un socio de ingeniería y consultoría para quienes imaginan y hacen realidad proyectos complejos. Unimos conocimiento técnico, visión global y colaboración para acompañar cada etapa, desde la primera idea hasta la puesta en marcha.</p>
+        <p>Trabajamos para que las infraestructuras, los edificios y los territorios respondan mejor a las necesidades de hoy y a los desafíos del mañana.</p>
+        <a class="text-link" href="#sectores">Conoce nuestra forma de trabajar <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="services" id="servicios">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Lo que hacemos</span>
+            <h2>Experiencia que conecta cada etapa.</h2>
+          </div>
+          <p>Conocimiento multidisciplinar para dar forma a soluciones útiles, viables y preparadas para perdurar.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>Consultoría</h3>
+            <p>Analizamos necesidades y oportunidades para definir estrategias sólidas desde el inicio.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Ingeniería</h3>
+            <p>Diseñamos soluciones técnicas integradas para infraestructuras y entornos construidos.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>Gestión de proyectos</h3>
+            <p>Coordinamos equipos, plazos y recursos para avanzar con claridad y control.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <h3>Operación y activos</h3>
+            <p>Ayudamos a gestionar y optimizar activos durante todo su ciclo de vida.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="compromiso">
+      <div class="approach-visual" aria-hidden="true">
+        <svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ba891"/><stop offset="1" stop-color="#d5d4b8"/></linearGradient>
+          </defs>
+          <rect width="900" height="640" fill="url(#field)"/>
+          <circle cx="666" cy="147" r="72" fill="#f1ddb5" opacity=".82"/>
+          <path d="M0 407 169 313l132 70 135-116 151 97 158-81 155 101v256H0Z" fill="#78937b"/>
+          <path d="M0 494c147-49 225-19 334 10 119 31 208 11 316-27 104-37 170-18 250 12v151H0Z" fill="#537a62"/>
+          <path d="M0 572c145-35 247 26 370 17 143-10 241-88 530-25v76H0Z" fill="#3b684f"/>
+          <path d="M386 640V345l90-63 95 63v295Z" fill="#d4d1bd"/>
+          <path d="M386 345 476 282l95 63M386 438h185M386 535h185M429 315v325M523 315v325" fill="none" stroke="#6b8876" stroke-width="7"/>
+          <path d="M410 363h33v56h-33zm73 0h33v56h-33zm-73 98h33v56h-33zm73 0h33v56h-33z" fill="#95afa0"/>
+          <path d="M125 640c21-130 48-185 97-231 47 36 74 100 81 231m-145-143 107-26m-126 76 157-29m-114-112 60-27M710 640c18-106 49-155 91-192 42 39 68 95 74 192m-136-113 112-27m-127 73 154-26m-108-103 61-28" fill="none" stroke="#2e5e47" stroke-width="18" stroke-linecap="round"/>
+          <path d="M0 617c129-25 210-13 305 1m323 0c102-26 170-24 272-6" fill="none" stroke="#c6d6bd" stroke-width="3" opacity=".7"/>
+        </svg>
+        <span class="visual-label">Un compromiso con el entorno</span>
+      </div>
+      <div class="approach-content">
+        <span class="eyebrow">Un futuro sostenible</span>
+        <h2>Progreso que respeta los límites del planeta.</h2>
+        <p>La sostenibilidad forma parte de cómo pensamos y desarrollamos cada proyecto. Consideramos su impacto en el territorio, las personas y los recursos para contribuir a soluciones más responsables y resilientes.</p>
+        <a class="text-link" href="#contacto">Nuestro compromiso <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="wrap sectors" id="sectores">
+      <div class="sector-head">
+        <div>
+          <span class="eyebrow">Dónde aportamos</span>
+          <h2>Impulsamos proyectos que mueven el mundo.</h2>
+        </div>
+        <p>Colaboramos en sectores esenciales para la vida cotidiana, aportando una visión transversal y soluciones adaptadas a cada contexto.</p>
+      </div>
+      <div class="sector-list">
+        <a class="sector-row" href="#contacto"><span class="number">01</span><h3>Edificación y ciudades</h3><p>Espacios y entornos urbanos pensados para evolucionar.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="sector-row" href="#contacto"><span class="number">02</span><h3>Transporte y movilidad</h3><p>Conexiones e infraestructuras para acercar personas y lugares.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="sector-row" href="#contacto"><span class="number">03</span><h3>Agua y medio ambiente</h3><p>Gestión responsable de recursos y protección del entorno.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="sector-row" href="#contacto"><span class="number">04</span><h3>Energía e industria</h3><p>Transformación de sistemas productivos e infraestructuras.</p><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="wrap contact-inner">
+        <div>
+          <span class="eyebrow">Hagámoslo posible</span>
+          <h2>¿Tienes un reto<br>por resolver?</h2>
+        </div>
+        <a class="button" href="https://www.artelia.es/" target="_blank" rel="noreferrer">Visita Artelia.es <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#" aria-label="Artelia, inicio"><span class="brand-mark" aria-hidden="true">a</span>artelia</a>
+          <p>Ingeniería y consultoría al servicio de proyectos que transforman nuestro entorno.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explora</h3>
+          <a href="#nosotros">Quiénes somos</a>
+          <a href="#servicios">Qué hacemos</a>
+          <a href="#sectores">Sectores</a>
+        </div>
+        <div class="footer-col">
+          <h3>Compromiso</h3>
+          <a href="#compromiso">Sostenibilidad</a>
+          <a href="#contacto">Trabaja con nosotros</a>
+        </div>
+        <div class="footer-col">
+          <h3>Contacto</h3>
+          <a href="https://www.artelia.es/" target="_blank" rel="noreferrer">Visita la web oficial</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Artelia. Todos los derechos reservados.</span>
+        <a href="https://www.artelia.es/" target="_blank" rel="noreferrer">Artelia España</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#main-menu");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+      menu.classList.toggle("is-open", !isOpen);
+    });
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menú");
+        menu.classList.remove("is-open");
+      }
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
